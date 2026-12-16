@@ -30,12 +30,3 @@ python analysis/analyze.py
 ```
 
 Скрипт бере останній політ із `logs/Telemetry` і оновлює файли в `results`.
-
-## Структура
-
-- `docker-compose.yml`, `docker/Dockerfile` – середовище
-- `scripts/` – запуск, збереження журналу, зупинка
-- `mission/mission.plan` – план місії
-- `logs/Telemetry/` – журнали .tlog і .csv
-- `analysis/analyze.py` – аналіз телеметрії
-- `results/` – графіки та `analysis.xlsx`
