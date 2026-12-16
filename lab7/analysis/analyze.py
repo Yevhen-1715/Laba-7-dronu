@@ -16,11 +16,10 @@ LOGS = ROOT / "logs" / "Telemetry"
 PLAN = ROOT / "mission" / "mission.plan"
 RESULTS = ROOT / "results"
 
-TARGET_SPEED = 4.0          # м/с, варіант 24
-EARTH_RADIUS = 6371000      # м
-CMD_WAYPOINT = 16           # MAV_CMD_NAV_WAYPOINT
+TARGET_SPEED = 4.0          
+EARTH_RADIUS = 6371000      
+CMD_WAYPOINT = 16           
 
-# колонка, підпис на графіку, файл
 CHARTS = [
     ("altitude", "Altitude, m", "altitude.png"),
     ("air_speed", "Air speed, m/s", "air_speed.png"),
@@ -60,7 +59,6 @@ def read_csv(path):
             })
     for row in rows:
         row["t"] = (row["time"] - rows[0]["time"]).total_seconds()
-    # після disarm лічильник flightTime зупиняється
     duration = rows[-1]["flight_time"]
     end = next(row["t"] for row in rows if row["flight_time"] == duration)
     return [row for row in rows if row["t"] <= end + 5]
@@ -72,7 +70,7 @@ def read_tlog(path):
     states, commands, counts = [], [], {}
     while (message := log.recv_match()) is not None:
         if message.get_srcSystem() != 1:
-            continue        # повідомлення від наземної станції
+            continue       
         kind = message.get_type()
         counts[kind] = counts.get(kind, 0) + 1
         if kind == "HEARTBEAT":
