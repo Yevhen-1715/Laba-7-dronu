@@ -1,0 +1,51 @@
+# спільне для всіх контейнерів: образ, відеокарта і вікна через WSLg
+x-common: &common
+  build: ./docker
+  image: fpv-lab7
+  gpus: all
+  environment: &env
+    DISPLAY: ":0"
+    LD_LIBRARY_PATH: /usr/lib/wsl/lib
+    GALLIUM_DRIVER: d3d12
+    MESA_D3D12_DEFAULT_ADAPTER_NAME: NVIDIA
+
+services:
+  gazebo:
+    <<: *common
+    container_name: lab7_gazebo
+    volumes: &gui
+      - /run/desktop/mnt/host/wslg/.X11-unix:/tmp/.X11-unix
+      - /usr/lib/wsl:/usr/lib/wsl
+    command: gz sim -v3 -r iris_runway.sdf
+
+  sitl:
+    <<: *common
+    container_name: lab7_sitl
+    depends_on: [gazebo]
+    network_mode: service:gazebo
+    working_dir: /opt/ardupilot
+    command: >
+      build/sitl/bin/arducopter --model JSON --speedup 1
+      --home -35.363262,149.165237,584,0
+      --defaults Tools/autotest/default_params/copter.parm,Tools/autotest/default_params/gazebo-iris.parm
+      --serial0 udpclient:127.0.0.1:14550
+
+  qgc:
+    <<: *common
+    container_name: lab7_qgc
+    depends_on: [sitl]
+    network_mode: service:gazebo
+    user: pilot
+    environment:
+      <<: *env
+      LANG: en_US.UTF-8
+    volumes:
+      - /run/desktop/mnt/host/wslg/.X11-unix:/tmp/.X11-unix
+      - /usr/lib/wsl:/usr/lib/wsl
+      - ./logs:/logs
+      - ./mission:/mission
+      - qgc_config:/home/pilot/.config
+    command: /opt/qgroundcontrol/AppRun
+
+volumes:
+  qgc_config:
