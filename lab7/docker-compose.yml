@@ -1,4 +1,3 @@
-# спільне для всіх контейнерів: образ, відеокарта і вікна через WSLg
 x-common: &common
   build: ./docker
   image: fpv-lab7
