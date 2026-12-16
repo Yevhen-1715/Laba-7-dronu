@@ -1,5 +1,5 @@
 @echo off
-rem Запуск Gazebo, ArduPilot SITL і QGroundControl
+rem 
 chcp 65001 >nul
 cd /d "%~dp0.."
 
