@@ -1,5 +1,5 @@
 @echo off
-rem Після посадки: зупиняє автопілот, щоб QGroundControl зберіг .tlog
+rem 
 chcp 65001 >nul
 cd /d "%~dp0.."
 
