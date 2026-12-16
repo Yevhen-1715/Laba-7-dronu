@@ -29,7 +29,7 @@ echo Зачекайте, поки QGroundControl покаже Ready To Fly.
 pause
 exit /b 0
 
-rem Запускає контейнери і через 20 секунд перевіряє, що Gazebo працює
+rem 
 :launch
 docker compose up -d
 if errorlevel 1 exit /b 1
